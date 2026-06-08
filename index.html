@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<title>Hora do QA - QA Tech 2026</title>
+
+<style>
+/* =========================
+   DESIGN SYSTEM
+========================= */
+
+/* =========================
+   BASE (MOBILE FIRST)
+========================= */
+
+:root{
+  --bg:#0F172A;
+  --card:#1E293B;
+  --text:#FFFFFF;
+  --muted:#CBD5E1;
+
+  --blue:#3B82F6;
+  --cyan:#06B6D4;
+  --purple:#8B5CF6;
+
+  --neon:#22D3EE;
+  --neon2:#60A5FA;
+
+  --radius:18px;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial;
+  background: radial-gradient(circle at top, #111827, var(--bg));
+  color:var(--text);
+  overflow-x:hidden;
+}
+
+/* =========================
+   PARTICLES
+========================= */
+
+canvas#particles{
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  z-index:0;
+  opacity:.5;
+}
+
+/* =========================
+   APP LAYOUT
+========================= */
+
+.app{
+  position:relative;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  padding:16px;
+  z-index:2;
+}
+
+/* =========================
+   CAROUSEL (MOBILE FIRST)
+========================= */
+
+.carousel{
+
+    width:100%;
+  max-width:420px;
+
+  /* ALTURA RESPONSIVA */
+  min-height: 520px;
+  height: auto;
+
+  display:flex;
+  flex-direction:column;
+ 
+  position:relative;
+
+  border-radius:var(--radius);
+  overflow:hidden;
+
+  background: linear-gradient(135deg, rgba(30,41,59,.9), rgba(15,23,42,.9));
+  backdrop-filter: blur(20px);
+  box-shadow: 0 0 40px rgba(34,211,238,.15);
+}
+
+/* DESKTOP EXPANSION */
+@media(min-width:768px){
+  .carousel{
+    max-width:720px;
+  }
+}
+
+@media(min-width:1024px){
+  .carousel{
+    max-width:900px;
+  }
+}
+
+/* =========================
+   SLIDES
+========================= */
+
+.slide{
+  position:absolute;
+  inset:0;
+  padding:clamp(16px, 4vw, 80px);
+
+  opacity:0;
+  transform:translateX(30px) scale(.98);
+  transition: all .6s ease;
+
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:14px;
+}
+
+.slide.active{
+  opacity:1;
+  transform:translateX(0) scale(1);
+}
+
+/* =========================
+   TYPOGRAPHY FLUID
+========================= */
+
+h1{
+  font-size:clamp(20px, 4.5vw, 42px);
+  line-height:1.1;
+}
+
+h2{
+  font-size:clamp(18px, 4vw, 34px);
+}
+
+p{
+  color:var(--muted);
+  font-size:clamp(14px, 2.5vw, 18px);
+}
+
+/* =========================
+   LOGO
+========================= */
+
+.logo{
+  width:clamp(60px, 15vw, 110px);
+  filter:drop-shadow(0 0 5px var(--neon));
+  margin-bottom:10px;
+}
+
+/* =========================
+   GRID (MOBILE FIRST)
+========================= */
+
+.grid{
+  display:grid;
+  grid-template-columns:1fr; /* MOBILE */
+  gap:10px;
+}
+
+/* TABLET+ */
+@media(min-width:600px){
+  .grid{
+    grid-template-columns:repeat(2,1fr);
+    gap:14px;
+  }
+}
+
+/* =========================
+   CARDS
+========================= */
+
+.card{
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.08);
+  padding:12px;
+  border-radius:14px;
+  transition:.3s;
+  font-size:clamp(14px, 2.5vw, 18px);
+}
+
+.card:hover{
+  transform:scale(1.03);
+  border-color:var(--cyan);
+  box-shadow:0 0 20px rgba(6,182,212,.2);
+}
+
+/* =========================
+   CONTROLS (MOBILE FRIENDLY)
+========================= */
+
+.controls{
+  margin-top:12px;
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  align-items:center;
+  justify-content:center;
+}
+
+button{
+  padding:10px 12px;
+  border-radius:10px;
+  border:none;
+  cursor:pointer;
+  background:rgba(255,255,255,.08);
+  color:white;
+  font-size:14px;
+}
+
+/* =========================
+   DOTS
+========================= */
+
+.dots{
+  display:flex;
+  gap:6px;
+}
+
+.dot{
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:rgba(255,255,255,.2);
+}
+
+.dot.active{
+  background:var(--neon);
+  box-shadow:0 0 8px var(--neon);
+}
+
+/* =========================
+   CTA
+========================= */
+
+.cta{
+  margin-top:12px;
+  padding:12px 16px;
+  border-radius:12px;
+  background:linear-gradient(90deg,var(--blue),var(--cyan));
+  color:white;
+  font-weight:600;
+  text-decoration:none;
+  display:inline-flex;
+  justify-content:center;
+  font-size:14px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:768px){
+  .slide{padding:40px;}
+  h1{font-size:28px;}
+}
+
+.logo{
+  margin-bottom:20px;
+  width:100px;
+  filter:drop-shadow(0 0 5px var(--neon));
+  }
+  
+</style>
+</head>
+
+<body>
+
+<canvas id="particles"></canvas>
+
+<div class="app">
+
+  <div class="carousel" id="carousel">
+
+    <!-- SLIDES -->
+    <div class="slide active">
+        <div>
+            <img class="logo" src="./images/horadoqa.png" alt="HORA DO QA" >
+            <h2>Hora do QA</h2>
+        </div>
+        <span class="badge">QA • 2026 • TECH</span>
+        <h1>TOP 10 Ferramentas e Conceitos Essenciais para QA</h1>
+        <p>Automação, Performance e Qualidade de Software em nível corporativo.</p>
+    </div>
+
+    <div class="slide">
+      <h2>PLAYWRIGHT</h2>
+      <div class="grid">
+        <div class="card">✅ Suporte a múltiplos navegadores</div>
+        <div class="card">✅ Auto-wait (espera automática)</div>
+        <div class="card">✅ Testes em múltiplas linguagens</div>
+        <div class="card">✅ Execução em modo headless ou headed</div>
+        <div class="card">✅ Integração com frameworks de testes</div>
+        <div class="card">✅ Testes de API e mobile</div>
+      </div>
+      <h2>▶ https://playwright.dev/</h2>
+    </div>
+
+    <div class="slide">
+      <h2>CYPRESS</h2>
+      <div class="grid">
+        <div class="card">✅ Fácil implementação</div>
+        <div class="card">✅ Execução diretamente no navegador</div>
+        <div class="card">✅ Debug simplificado</div>
+        <div class="card">✅ Alta adoção</div>
+        <div class="card">✅ Testes de API</div>
+        <div class="card">✅ Comunidade ativa</div>
+      </div>
+      <h2>▶ https://www.cypress.io/</h2>
+
+    </div>
+
+    <div class="slide">
+      <h2>TESTES MANUAIS</h2>
+      <div class="grid">
+        <div class="card">✅ Baixo custo inicial</div>
+        <div class="card">✅ Execução humana</div>
+        <div class="card">✅ Maior flexibilidade</div>
+        <div class="card">✅ Exploração</div>
+        <div class="card">✅ Cenários complexos</div>
+        <div class="card">✅ Dependência da habilidade do testador</div>
+      </div>
+
+    </div>
+
+    <div class="slide">
+      <h2>JMETER</h2>
+      <div class="grid">
+        <div class="card">✅ Ferramenta de testes de performance</div>
+        <div class="card">✅ Suporte a vários protocolos</div>
+        <div class="card">✅ Simulação de múltiplos usuários</div>
+        <div class="card">✅ Execução em modo não-GUI</div>
+        <div class="card">✅ Relatórios e métricas detalhadas</div>
+        <div class="card">✅ Extensível com plugins</div>
+      </div>
+        <h2>▶ https://jmeter.apache.org/</h2>
+    </div>
+
+    <div class="slide">
+      <h2>K6 + GRAFANA</h2>
+      <div class="grid">
+        <div class="card">✅ Ferramenta de testes de performance</div>
+        <div class="card">✅ Scripts em JavaScript</div>
+        <div class="card">✅ Execução leve e eficiente</div>
+        <div class="card">✅ Cloud Native</div>
+        <div class="card">✅ Métricas</div>
+        <div class="card">✅ Orientado a DevOps e CI/CD</div>
+      </div>
+        <h2>▶ https://grafana.com/docs/k6/latest/</h2>
+    </div>
+
+    <div class="slide">
+      <h2>SELENIUM</h2>
+      <div class="grid">
+        <div class="card">✅Automação de testes de navegador (web)</div>
+        <div class="card">✅ Open Source</div>
+        <div class="card">✅ Multi-plataforma</div>
+        <div class="card">✅ Suporte a várias linguagens de programação</div>
+        <div class="card">✅ Arquitetura baseada em WebDriver</div>
+        <div class="card">✅ Grande comunidade e ecossistema</div>
+      </div>
+      <h2>▶ https://www.selenium.dev/</h2>
+    </div>
+
+    <div class="slide">
+      <h2>ROBOT FRAMEWORK</h2>
+      <div class="grid">
+        <div class="card">✅ Framework de automação</div>
+        <div class="card">✅ Sintaxe baseada em palavras-chave (keyword-driven)</div>
+        <div class="card">✅ Extensível com bibliotecas</div>
+        <div class="card">✅ Suporte a testes web, API e mobile</div>
+        <div class="card">✅ Facilidade de integração</div>
+        <div class="card">✅ Report e logs automáticos</div>
+      </div>
+        <h2>▶ https://robotframework.org/</h2>
+    </div>
+
+    <div class="slide">
+      <h2>Tipos de Testes de Performance</h2>
+      <div class="grid">
+        <div class="card">✅ Teste de carga (Load Testing)</div>
+        <div class="card">✅ Teste de estresse (Stress Testing)</div>
+        <div class="card">✅ Teste de volume (Volume Testing)</div>
+        <div class="card">✅ Teste de escalabilidade (Scalability Testing)</div>
+        <div class="card">✅ Teste de pico (Spike Testing)</div>
+        <div class="card">✅ Teste de soquete (Soak Testing)</div>
+      </div>
+    </div>
+
+    <div class="slide">
+      <h2>Postman</h2>
+      <div class="grid">
+        <div class="card">✅ Ferramenta muito usada para testes de APIs (REST, SOAP, GraphQL)</div>
+        <div class="card">✅ Permite criar, executar e automatizar requisições HTTP</div>
+        <div class="card">✅ Possui collections para organizar cenários de teste</div>
+        <div class="card">✅ Suporte a automação via Newman (CLI)</div>
+        <div class="card">✅ Muito usada para validação antes de testes E2E</div>
+        <div class="card">✅ Integra bem com CI/CD</div>
+      </div>
+        <h2>▶ https://www.postman.com/</h2>
+    </div>
+
+<div class="slide">
+      <h2>GitHub Actions</h2>
+      <div class="grid">
+        <div class="card">✅ Plataforma de automação CI/CD do GitHub</div>
+        <div class="card">✅ Permite rodar testes automatizados (Playwright, Cypress, Selenium, k6 etc.)</div>
+        <div class="card">✅ Execução baseada em workflows YAML</div>
+        <div class="card">✅ Suporte a pipelines de build, deploy e testes</div>
+        <div class="card">✅ Integração nativa com repositórios GitHub</div>
+        <div class="card">✅ Essencial para pipelines de qualidade contínua</div>
+      </div>
+      <h2>▶ https://docs.github.com/en/actions</h2>
+    </div>
+
+
+    <div class="slide">
+        <div>
+            <img class="logo" src="./images/horadoqa.png" alt="HORA DO QA" >
+            <h2>Hora do QA</h2>
+        </div>
+      <p>Aprenda automação, performance e qualidade de software.</p>
+
+      <a class="cta" href="https://www.youtube.com/@horadoqa">
+        ▶ https://www.youtube.com/@horadoqa
+      </a>
+    </div>
+
+  </div>
+
+  <!-- CONTROLS -->
+  <div class="controls">
+    <button onclick="prev()">◀</button>
+    <div class="dots" id="dots"></div>
+    <button onclick="next()">▶</button>
+    <button onclick="toggleAuto()">AUTO</button>
+    <!-- <button onclick="exportSlide()">EXPORT PNG</button> -->
+  </div>
+
+</div>
+
+<script>
+/* =========================
+   SLIDER ENGINE
+========================= */
+
+const slides = document.querySelectorAll(".slide");
+const dotsContainer = document.getElementById("dots");
+
+let index = 0;
+let auto = false;
+let interval;
+
+/* dots */
+slides.forEach((_,i)=>{
+  const d=document.createElement("div");
+  d.className="dot";
+  d.onclick=()=>go(i);
+  dotsContainer.appendChild(d);
+});
+
+function update(){
+  slides.forEach((s,i)=>{
+    s.classList.toggle("active", i===index);
+  });
+
+  document.querySelectorAll(".dot").forEach((d,i)=>{
+    d.classList.toggle("active", i===index);
+  });
+}
+
+function go(i){
+  index=i;
+  update();
+}
+
+function next(){
+  index=(index+1)%slides.length;
+  update();
+}
+
+function prev(){
+  index=(index-1+slides.length)%slides.length;
+  update();
+}
+
+function toggleAuto(){
+  auto=!auto;
+  if(auto){
+    interval=setInterval(next,3000);
+  }else{
+    clearInterval(interval);
+  }
+}
+
+/* =========================
+   KEYBOARD + SWIPE
+========================= */
+
+document.addEventListener("keydown",(e)=>{
+  if(e.key==="ArrowRight")next();
+  if(e.key==="ArrowLeft")prev();
+});
+
+/* swipe */
+let startX=0;
+
+document.addEventListener("touchstart",(e)=>{
+  startX=e.touches[0].clientX;
+});
+
+document.addEventListener("touchend",(e)=>{
+  let dx=e.changedTouches[0].clientX-startX;
+  if(dx>50)prev();
+  if(dx<-50)next();
+});
+
+/* =========================
+   PARTICLES
+========================= */
+
+const canvas=document.getElementById("particles");
+const ctx=canvas.getContext("2d");
+
+canvas.width=innerWidth;
+canvas.height=innerHeight;
+
+let particles=Array.from({length:80},()=>({
+  x:Math.random()*canvas.width,
+  y:Math.random()*canvas.height,
+  r:Math.random()*2,
+  dx:(Math.random()-.5),
+  dy:(Math.random()-.5)
+}));
+
+function draw(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+
+  particles.forEach(p=>{
+    p.x+=p.dx;
+    p.y+=p.dy;
+
+    if(p.x<0||p.x>canvas.width)p.dx*=-1;
+    if(p.y<0||p.y>canvas.height)p.dy*=-1;
+
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fillStyle="#22D3EE";
+    ctx.fill();
+  });
+
+  requestAnimationFrame(draw);
+}
+draw();
+
+/* =========================
+   EXPORT PNG (SVG METHOD)
+========================= */
+
+function exportSlide(){
+  const slide = slides[index];
+
+  const svg = `
+  <svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080">
+    <foreignObject width="100%" height="100%">
+      <div xmlns="http://www.w3.org/1999/xhtml">
+        ${slide.outerHTML}
+      </div>
+    </foreignObject>
+  </svg>`;
+
+  const blob = new Blob([svg], {type:"image/svg+xml"});
+  const url = URL.createObjectURL(blob);
+
+  const img = new Image();
+  img.onload = ()=>{
+    const c=document.createElement("canvas");
+    c.width=1080;
+    c.height=1080;
+
+    const cx=c.getContext("2d");
+    cx.drawImage(img,0,0);
+
+    const a=document.createElement("a");
+    a.download="slide.png";
+    a.href=c.toDataURL();
+    a.click();
+  };
+
+  img.src=url;
+}
+</script>
+
+</body>
+</html>
